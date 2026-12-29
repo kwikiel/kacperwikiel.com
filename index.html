@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kacper Wikiel</title>
-<meta name="description" content="Machine learning engineer in Warsaw working on Polish LLM pretraining data, tokenizers, evaluation, and reproducible model artifacts.">
-<link rel="canonical" href="https://kacperwikiel.com">
+<title>Kacper Wikieł — Founder of Fabryka AI</title>
+<meta name="description" content="I’m Kacper Wikieł. I started training language models on four GPUs under my desk. Now I’m building Fabryka AI, an independent AI lab in Warsaw.">
+<meta property="og:image" content="https://kacperwikiel.com/kacper-wikiel.jpg">
+<link rel="canonical" href="https://kacperwikiel.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -21,207 +22,80 @@
     --mono:"IBM Plex Mono",ui-monospace,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--serif);
-    font-size:19px;
-    line-height:1.62;
-    font-weight:400;
-    max-width:640px;
-    margin:0 auto;
-    padding:9vh 28px 14vh;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-  }
-  ::selection{background:#f0d9cd;color:var(--ink)}
-
-  /* masthead */
-  h1{
-    font-weight:300;
-    font-size:clamp(40px,8vw,58px);
-    line-height:1.02;
-    letter-spacing:-.015em;
-    margin-bottom:14px;
-  }
-  .role{
-    font-family:var(--mono);
-    font-size:12.5px;
-    letter-spacing:.05em;
-    color:var(--soft);
-    text-transform:uppercase;
-  }
-  .role .sep{color:var(--faint);margin:0 .5em}
-
-  /* intro */
-  .intro{margin-top:34px}
-  .intro p{margin:0 0 1.05em}
-  .intro p:last-child{margin-bottom:0}
-  .intro .lead{font-size:21px;line-height:1.55}
-
-  /* contact */
-  .contact{
-    margin-top:30px;
-    font-family:var(--mono);
-    font-size:13px;
-    letter-spacing:.01em;
-    display:flex;flex-wrap:wrap;gap:.4em 0;
-  }
-  .contact a{color:var(--ink)}
-  .contact .sep{color:var(--faint);margin:0 .65em}
-
-  a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);
-    text-decoration-thickness:1px;text-underline-offset:.18em;
-    transition:color .2s,text-decoration-color .2s}
-  a:hover{color:var(--accent)}
-
-  /* sections */
-  section{margin-top:54px}
-  .label{
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:.18em;
-    text-transform:uppercase;
-    color:var(--faint);
-    display:flex;align-items:center;gap:12px;
-    margin-bottom:22px;
-  }
-  .label::after{content:"";flex:1;height:1px;background:var(--rule)}
-
-  .items{list-style:none}
-  .items li{margin:0 0 1.15em}
-  .items li:last-child{margin-bottom:0}
-  .items .t{font-weight:500}
-
-  /* building list — same rhythm, project name leads */
-  .build li{margin:0 0 1.05em}
-  .build .name{font-weight:500}
-  .build .name a{font-weight:500}
-
-  /* tabular rows for experience / education */
-  .rows{list-style:none}
-  .rows li{
-    display:flex;justify-content:space-between;align-items:baseline;gap:18px;
-    padding:.62em 0;border-bottom:1px solid var(--rule);
-  }
-  .rows li:first-child{border-top:1px solid var(--rule)}
-  .rows .where{font-weight:400}
-  .rows .where b{font-weight:500}
-  .rows .what{color:var(--soft);font-size:16px}
-  .rows .yr{font-family:var(--mono);font-size:12px;color:var(--faint);white-space:nowrap;letter-spacing:.02em}
-
-  footer{
-    margin-top:64px;padding-top:22px;border-top:1px solid var(--rule);
-    font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--faint);
-  }
-
-  /* gentle entrance */
-  @media (prefers-reduced-motion:no-preference){
-    body>*{opacity:0;animation:fade .8s ease forwards}
-    h1{animation-delay:.02s}.role{animation-delay:.08s}.intro{animation-delay:.14s}
-    .contact{animation-delay:.2s}section:nth-of-type(1){animation-delay:.26s}
-    section:nth-of-type(2){animation-delay:.3s}section:nth-of-type(3){animation-delay:.34s}
-    section:nth-of-type(4){animation-delay:.38s}section:nth-of-type(5){animation-delay:.42s}
-    section:nth-of-type(6){animation-delay:.46s}
-    footer{animation-delay:.46s}
-  }
-  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-  @media (max-width:520px){
-    body{font-size:18px;padding:7vh 22px 11vh}
-    .rows li{flex-direction:column;gap:2px}
-    .rows .yr{order:-1}
+  body{max-width:1080px;margin:auto;padding:0 5vw;background:var(--paper);color:var(--ink);font:20px/1.5 var(--serif)}
+  header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px 22px;flex-wrap:wrap}
+  header,footer{padding:26px 0}
+  header strong{font:500 26px var(--serif)}
+  nav,footer,h2,figcaption{font:500 13px/1.6 var(--mono)}
+  a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+  a:hover{color:var(--ink)}
+  section,article,footer{border-top:1px solid #ccc8bd}
+  section,article{display:grid;gap:6%;padding:48px 0;grid-template-columns:26% 1fr}
+  article{grid-template-columns:62% 1fr;padding:64px 0}
+  img{width:100%;display:block}
+  figcaption,h2{margin-top:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+  h1{font:400 clamp(40px,5vw,64px)/1.04 var(--serif);letter-spacing:-.035em;text-wrap:balance;margin-bottom:28px}
+  em{color:var(--accent)}
+  p+p{margin-top:16px}
+  .question{font-size:30px;line-height:1.2}
+  @media(max-width:740px){
+    section,article{display:block;padding:32px 0}
+    figure{display:flex;align-items:center;gap:16px;margin-top:24px}
+    img{width:100px}
+    h2,figcaption{margin:0 0 12px}
+    nav{gap:14px}
   }
 </style>
 </head>
 <body>
-
-<h1>Kacper Wikiel</h1>
-<div class="role">Pretraining Data <span class="sep">·</span> Tokenizers <span class="sep">·</span> Evaluation <span class="sep">·</span> Warsaw</div>
-
-<div class="intro">
-  <p class="lead">I build pretraining data, tokenizers, and evaluation pipelines for Polish and low-resource language models.</p>
-  <p>My current work is the Polish LLM stack around <a href="https://huggingface.co/SlayerLab">SlayerLab</a>: a 6.28B-token open Polish corpus, custom byte-level BPE tokenizers, runnable GPT-style checkpoints, replication docs, and benchmarks where the numbers come from running the models myself.</p>
-  <p>I have taken this work about as far as one person with local compute can take it. Four RTX 3090s under my desk are enough to test ideas, expose bad assumptions, and build reproducible artifacts. The next step is doing the same work inside a real lab, with real compute and colleagues.</p>
-  <p>I came up through physics, so I would rather measure a thing than trust a demo of it. That instinct shows up in how I build datasets, choose model baselines, inspect tokenizer failures, and decide whether a benchmark is measuring anything real.</p>
-</div>
-
-<div class="contact">
-  <a href="mailto:k.wikiel@gmail.com">k.wikiel@gmail.com</a><span class="sep">/</span>
-  <a href="https://github.com/kwikiel">GitHub</a><span class="sep">/</span>
-  <a href="https://huggingface.co/SlayerLab">Hugging Face</a><span class="sep">/</span>
-  <a href="https://www.linkedin.com/in/kacper-wikiel">LinkedIn</a><span class="sep">/</span>
-  <a href="/cv.pdf">CV&nbsp;(EN)</a><span class="sep">/</span>
-  <a href="/cv_pl.pdf">CV&nbsp;(PL)</a>
-</div>
-
+<header>
+  <strong>Kacper Wikieł</strong>
+  <nav><a href="https://fabryka.ai/">Fabryka AI ↗</a><a href="#work">Research</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<article>
+  <div>
+    <h1>I wanted to work at a world-class AI lab in Poland.<br><em>So I started building&nbsp;one.</em></h1>
+    <p>I’m Kacper Wikieł, founder of <a href="https://fabryka.ai/">Fabryka AI</a>, an independent AI lab in Warsaw.</p>
+    <p>I started training language models on four RTX 3090s under my desk. Today our team works on making models cheaper to train and run here in Poland.</p>
+    <p>My long-term ambition is to make Poland a net exporter of artificial intelligence.</p>
+  </div>
+  <figure><img src="/kacper-wikiel.jpg" alt="Kacper Wikieł"><figcaption>Founder, Fabryka AI<br>Warsaw, Poland</figcaption></figure>
+</article>
 <section>
-  <div class="label">LLM work</div>
-  <ul class="items">
-    <li><span class="t"><a href="https://huggingface.co/datasets/SlayerLab/polish-dynaword">Polish DynaWord</a> - 2.49M documents and 6.28B tokens of Polish text.</span> I curate the corpus, review source licenses and provenance, keep the build reproducible, and document the training-mix problems instead of hiding them in a dump.</li>
-    <li><span class="t"><a href="https://huggingface.co/SlayerLab/slayer-gpt-tokenizer-model">Slayer GPT Tokenizer Model</a> - a runnable GPT-style Polish checkpoint with its tokenizer and training artifacts.</span> The repository includes custom byte-level BPE tokenizers, model code, logs, replication notes, and the compatibility rules needed to reproduce the experiment correctly.</li>
-    <li><span class="t">Continued-pretraining pipeline for Polish LLM work.</span> I work on data mixture design, base-model tradeoffs, tokenizer evaluation, corpus preparation, and evaluation on Polish tasks such as MTEB-style retrieval and public-sector extraction benchmarks.</li>
-  </ul>
+  <h2>Why Warsaw</h2>
+  <div>
+    <p>In 2012, my teammates and I at Staszic High School in Warsaw <a href="https://www.staszic.waw.pl/article/1128/">won Poland’s Young Physicists’ Tournament</a>. We had months to tackle an open question, design an experiment and defend our results in front of another team.</p>
+    <p>That’s the kind of place I want to build for people interested in AI. I’d like an eighteen-year-old in Poland with a clever idea for training a model to know exactly where to go to try it.</p>
+  </div>
 </section>
-
 <section>
-  <div class="label">Evaluation</div>
-  <ul class="items">
-    <li><span class="t"><a href="https://codesota.com">CodeSOTA</a> - a price-aware benchmark site for machine-learning models.</span> Around thirty thousand people read it every month. I care about benchmarks where the methodology is explicit, the models are actually run, and cost is part of the result.</li>
-    <li><span class="t">ZusWaveBench - NER evaluation on Polish government documents.</span> I built a unified pipeline across 46 LLMs with strict and relaxed metrics, price-quality recommendations, and failure analysis for real Polish administrative text.</li>
-    <li><span class="t">Tokenizer and corpus evaluation.</span> I look at source-level perplexity, style contamination, decontamination, vocabulary size, Polish morphology failures, and what happens when a corpus is legally clean but distributionally wrong.</li>
-  </ul>
+  <h2>The economics<br>of intelligence</h2>
+  <div>
+    <p class="question">How much does one correctly completed task cost?</p>
+    <p>Take a stack of government documents. A cheap model can get expensive fast if someone has to check every date and correct every misspelled name. I’d count the cost of running the model, retrying failed requests and paying for that review, then divide by the number of documents we got right.</p>
+    <p>That’s how I’d decide whether to pay for an API or run a smaller open model on our own hardware.</p>
+  </div>
 </section>
-
-<section>
-  <div class="label">Things I'm building</div>
-  <ul class="items build">
-    <li><span class="name"><a href="https://huggingface.co/SlayerLab">SlayerLab</a></span> - open Polish pretraining data, tokenizer experiments, and reproducible small-LM artifacts.</li>
-    <li><span class="name"><a href="https://codesota.com">CodeSOTA</a></span> - model evaluation where the numbers come from running the models myself.</li>
-    <li><span class="name"><a href="https://hardparse.com">Hardparse</a></span> - an OCR API that reads tables, formulas, charts, and seals.</li>
-    <li><span class="name">Bozenka</span> - an offline Polish text-to-speech voice.</li>
-  </ul>
+<section id="work">
+  <h2>Selected work</h2>
+  <div>
+    <p><a href="https://codesota.com">CodeSOTA</a> is the site I built to compare model performance alongside price. Around 30,000 people read it each month.</p>
+    <p>For <a href="https://huggingface.co/datasets/SlayerLab/polish-dynaword">Polish DynaWord</a>, I brought together 2.49 million documents containing 6.28 billion tokens of Polish text. I’ve also published a <a href="https://huggingface.co/SlayerLab/slayer-gpt-tokenizer-model">Polish language model</a> with its tokenizer, training logs and instructions for reproducing the experiment.</p>
+    <p>With ZusWaveBench, I tested 46 language models on extracting names and other entities from Polish government documents. I compared prices and checked how the rankings changed when answers had to match exactly.</p>
+  </div>
 </section>
-
-<section>
-  <div class="label">Applied systems</div>
-  <ul class="items">
-    <li><span class="t">Computer vision that reads the welds running the length of a national fuel-pipeline network.</span> Building it, I turned up a sensor bias the earlier analysis had walked straight past.</li>
-    <li><span class="t">A Raspberry Pi that finds aircraft, follows them with a gimbal, and fixes their GPS position from one camera in real time.</span> Most of the AI worth having is going to run on small hardware like this.</li>
-    <li><span class="t">A document platform with attribute-based access control and a hash-chain audit trail,</span> for work where you have to prove where every record came from.</li>
-  </ul>
+<section id="contact">
+  <h2>Get in touch</h2>
+  <div>
+    <p>Working on a model, trying to cut inference costs or looking to interview me about AI in Poland? Write to <a href="mailto:k.wikiel@gmail.com">k.wikiel@gmail.com</a>.</p>
+    <p>You can hear me in Polish on <a href="https://tvn24.pl/plus/podcasty/czas-przyszly/media-spolecznosciowe-dla-botow-ai-jest-sie-czego-obawiac-vc8910370">TVN24’s Czas Przyszły</a> and <a href="https://open.spotify.com/show/5CvLiYdGTWHNKpAKaUf9O2">Wycinki z Przyszłości</a>.</p>
+  </div>
 </section>
-
-<section>
-  <div class="label">Experience</div>
-  <ul class="rows">
-    <li><span class="where"><b>SlayerLab</b> <span class="what">Pretraining data, tokenizers, evaluation</span></span><span class="yr">2026</span></li>
-    <li><span class="where"><b>PwC</b> <span class="what">ML Engineer, contract</span></span><span class="yr">2025</span></li>
-    <li><span class="where"><b>National Pipeline Operator</b> <span class="what">ML / CV Engineer</span></span><span class="yr">2024–25</span></li>
-    <li><span class="where"><b>Procter &amp; Gamble</b> <span class="what">Software Engineer, Generative AI</span></span><span class="yr">2022–24</span></li>
-    <li><span class="where"><b>Igoria Trade</b> <span class="what">Python Developer</span></span><span class="yr">2021–22</span></li>
-  </ul>
-</section>
-
-<section>
-  <div class="label">Education</div>
-  <ul class="rows">
-    <li><span class="where"><b>PJATK</b> <span class="what">Computer Science, in progress</span></span><span class="yr">—</span></li>
-    <li><span class="where"><b>University of Warsaw</b> <span class="what">Physics</span></span><span class="yr">—</span></li>
-    <li><span class="where"><b>XIV LO im. Staszica</b> <span class="what">IYPT laureate</span></span><span class="yr">2012</span></li>
-  </ul>
-</section>
-
-<section>
-  <div class="label">Media</div>
-  <ul class="items">
-    <li><span class="t"><a href="https://tvn24.pl/plus/podcasty/czas-przyszly/media-spolecznosciowe-dla-botow-ai-jest-sie-czego-obawiac-vc8910370">TVN24, Czas Przyszly: "Media spolecznosciowe dla botow AI"</a>.</span> I talked with Wojciech Skrzypek about AI-only social spaces, Claude-like agents, and what changes when agents start producing and reacting to online content.</li>
-    <li><span class="t"><a href="https://open.spotify.com/show/5CvLiYdGTWHNKpAKaUf9O2">Wycinki z Przyszlosci</a>.</span> I talked about <a href="https://slayer.fabryka.ai">Slayer</a>, <a href="https://codesota.com">CodeSOTA</a>, why Poland might want its own language model, compute as the real bottleneck, benchmarks, <a href="https://huggingface.co/SlayerLab">open-source artifacts</a>, and the path from lurker to contributor.</li>
-  </ul>
-</section>
-
-<footer>Last updated July 2026 · Warsaw</footer>
-
+</main>
+<footer>
+  <nav><a href="https://github.com/kwikiel">GitHub</a><a href="https://huggingface.co/SlayerLab">Hugging Face</a><a href="https://www.linkedin.com/in/kacper-wikiel">LinkedIn</a></nav>
+  <nav><a href="/cv.pdf">CV (EN)</a><a href="/cv_pl.pdf">CV (PL)</a><a href="/archive/">Previous homepage</a></nav>
+</footer>
 </body>
 </html>
