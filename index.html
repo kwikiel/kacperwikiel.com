@@ -40,6 +40,13 @@
   aside{border-top:1px solid #ccc8bd;padding:clamp(34px,6vw,72px) 0;color:var(--accent);font:italic 400 clamp(32px,4vw,48px)/1.12 var(--serif);text-wrap:balance}
   section p{max-width:62ch}
   h2{margin-top:5px}
+  #work h3{margin:28px 0 10px;padding-top:24px;border-top:1px solid var(--rule);font:400 clamp(26px,3vw,34px)/1.12 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+  #work h3 a{text-decoration:none}
+  #work h3 a:hover{text-decoration:underline}
+  .scores{width:100%;margin:18px 0;border-collapse:collapse;font:13px/1.6 var(--mono);text-align:right}
+  .scores th,.scores td{padding:5px 0;border-bottom:1px solid var(--rule);font-weight:400}
+  .scores th:first-child{text-align:left}
+  .scores thead{color:var(--soft)}
   .plates{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin-top:32px}
   .plates img{height:auto}
   .plates figcaption,.diagram figcaption{font-size:12px}
@@ -80,6 +87,7 @@
     <h1>I wanted to work at a world-class AI lab in Poland.<br><em>So I started building&nbsp;one.</em></h1>
     <p>I’m Kacper Wikieł, founder of <a href="https://fabryka.ai/">Fabryka AI</a>, an independent AI lab in Warsaw.</p>
     <p>My first lab fit under my desk. Four NVIDIA RTX 3090s, all running at once, make a surprisingly good space heater. While they were teaching a language model Polish, I was getting an education in the price of electricity.</p>
+    <p>Today, at Fabryka, we’ve put a language model through a Polish history exam and nearly doubled the depth of another. <a href="#work">Here’s what we learned.</a></p>
   </div>
   <figure><img src="/kacper-wikiel.jpg" alt="Kacper Wikieł"><figcaption>Founder, Fabryka AI<br>Warsaw, Poland</figcaption></figure>
 </article>
@@ -93,7 +101,7 @@
     <p>Years later, I worked on a computer vision system that inspected welds along fuel pipelines. I found a bias in the sensor data that earlier analysis had missed. It was a useful reminder of something I’d learned in physics. Sometimes you have to stop working on the model and take a good look at the instrument.</p>
   </div>
 </section>
-<section id="work">
+<section>
   <h2>Teaching a machine Polish</h2>
   <div>
     <p>Consider my surname. How many pieces should a computer break “Wikieł” into? What happens to those pieces when someone writes “Wikieła”?</p>
@@ -111,6 +119,36 @@
       <a href="/rtx-3090.webp"><img src="/rtx-3090.webp" width="1000" height="1200" loading="lazy" alt="Three tightly stacked GeForce RTX cards seen from the side"></a>
       <figcaption><b>That evening</b> Three RTX 3090s. The fourth came later.</figcaption>
     </figure>
+  </div>
+</section>
+<section id="work">
+  <h2>Inside Fabryka AI</h2>
+  <div>
+    <p>When I was working alone, I could spend months trying to make one model better. Now I get to ask a much more awkward question with the team: <em>how would we know if it got better?</em></p>
+
+    <h3 id="matura"><a href="https://huggingface.co/FabrykaAI/bielik-1.5b-v3-matura-history-sft2">How small a model could sit a Polish history exam?</a></h3>
+    <p>At a Warsaw hackathon, our SlayerLab team tried to fit as much Polish history as possible into the smallest file we could. We gave a fine-tuned version of Bielik access to a separate index of <a href="https://huggingface.co/datasets/FabrykaAI/plwiki-history-rag-20260920">62,377 Polish Wikipedia articles</a>. Think of it as an open-book exam.</p>
+    <p>Grading turned out to be a problem too. On a past paper, the model answered just “P” (true) to a question with three statements. Our AI examiner called the answer incomplete, then filled in the correct answers itself. The scoring program awarded two points.</p>
+    <p>Even after we took those points back, the 868 MB model with our exam software cleared our 35% target: 23 out of 55. On its own it scored 18. On the unseen May 2026 <i>matura</i>, even with the software, it scored 19 out of 60. We’d set the bar at 21.</p>
+
+    <h3 id="wrobel"><a href="https://huggingface.co/FabrykaAI/Wrobel-1.7B-Preview">What does a model forget when it learns Polish?</a></h3>
+    <p>For Wróbel, Polish for “sparrow”, we took an existing model from Liquid AI and trained it for another billion tokens. Half were Polish. The other half were English, to help it hold on to what it already knew.</p>
+    <table class="scores" aria-label="Wróbel benchmark accuracy before and after additional training">
+      <thead><tr><th>Accuracy</th><th>Before</th><th>After</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Polish grammar</th><td>89.15%</td><td>94.41%</td></tr>
+        <tr><th scope="row">PubMedQA</th><td>67.60%</td><td>65.40%</td></tr>
+      </tbody>
+    </table>
+    <p>It got better at picking the grammatical Polish sentence out of a pair. It got worse at answering questions about medical papers. That second number is why I want to see the whole scorecard before we call a new model an improvement.</p>
+
+    <h3 id="slayer"><a href="https://huggingface.co/FabrykaAI/Slayer2B-R-SFT">What happens if you add 18 layers to a trained model?</a></h3>
+    <p>We took Slayer, a model we’d trained with 20 layers, and slipped in 18 more. We set up the new layers to contribute exactly zero at first. The bigger model started out giving exactly the same predictions as the small one.</p>
+    <p>Then we gave it another 485 million tokens to learn from. After fine-tuning, the deeper model showed no clear advantage over the original on our agent and instruction tests. On 53 of 60 Polish prompts it got stuck repeating itself.</p>
+
+    <h3 id="agents"><a href="https://huggingface.co/spaces/FabrykaAI/agent-arena">What does an AI do when a tool fails?</a></h3>
+    <p>Suppose I ask an assistant to look something up and the search fails. Does it try a different approach, tell me it couldn’t find out, or confidently report that it’s done?</p>
+    <p>In Agent Arena we give small models tools and test what they do after an error. We also run whole tasks. A model can get the syntax of every tool call right and still leave me with the job I asked it to do.</p>
   </div>
 </section>
 <section>
