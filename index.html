@@ -40,6 +40,14 @@
   aside{border-top:1px solid #ccc8bd;padding:clamp(34px,6vw,72px) 0;color:var(--accent);font:italic 400 clamp(32px,4vw,48px)/1.12 var(--serif);text-wrap:balance}
   section p{max-width:62ch}
   h2{margin-top:5px}
+  .plates{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin-top:32px}
+  .plates img{height:auto}
+  .plates figcaption,.diagram figcaption{font-size:12px}
+  .plates b,.diagram b{font-weight:500;color:var(--accent)}
+  .plates b{display:block}
+  .diagram{margin:28px 0}
+  .diagram svg{width:100%;display:block;color:var(--accent);font:14px var(--mono)}
+  .diagram text{fill:var(--ink)}
   .memory{display:block;margin:28px 0 0;padding:16px 0;border-block:1px solid var(--rule);font:13px/1.6 var(--mono);color:var(--soft)}
   .memory[hidden]{display:none}
   .memory figcaption{margin:0 0 12px}
@@ -53,9 +61,10 @@
   .memory+p{margin-top:16px}
   @media(max-width:740px){
     section,article{display:block;padding:32px 0}
-    figure{display:flex;align-items:center;gap:16px;margin-top:24px}
-    img{width:100px}
-    h2,figcaption{margin:0 0 12px}
+    article figure{display:flex;align-items:center;gap:16px;margin-top:24px}
+    article img{width:100px}
+    h2,article figcaption{margin:0 0 12px}
+    .plates figcaption{font-size:11px;letter-spacing:.025em}
     nav{gap:14px}
   }
 </style>
@@ -93,6 +102,16 @@
     <p>Eventually I wrote on <a href="/archive/">this very website</a> that I’d taken the work about as far as I could on my own. I wanted colleagues and access to a lot more computing power.</p>
     <p>It took me a while to realise I’d written a pretty good description of the company I wanted to start.</p>
   </div>
+  <div class="plates" id="ai-box">
+    <figure>
+      <a href="/ai-box.webp"><img src="/ai-box.webp" width="1000" height="1200" loading="lazy" alt="AI BOX spelled out in red tape on the glass side of my white computer case"></a>
+      <figcaption><b>14 June 2024</b> I named my first AI computer with a roll of red tape.</figcaption>
+    </figure>
+    <figure>
+      <a href="/rtx-3090.webp"><img src="/rtx-3090.webp" width="1000" height="1200" loading="lazy" alt="Three tightly stacked GeForce RTX cards seen from the side"></a>
+      <figcaption><b>That evening</b> Three RTX 3090s. The fourth came later.</figcaption>
+    </figure>
+  </div>
 </section>
 <section>
   <h2>Why I called it Fabryka</h2>
@@ -101,6 +120,16 @@
     <p>My favourite listings are the ones where the seller has a very expensive piece of equipment and a rather vague description of what’s wrong with it.</p>
     <p>I bought three NVIDIA A100s with faulty memory for about a tenth of the price of working ones. Two of them live in a computer I call Ferrari. You’d understand the name if you heard it start up.</p>
   </div>
+  <div class="plates">
+    <figure>
+      <a href="/white-and-black.webp"><img src="/white-and-black.webp" width="1000" height="1200" loading="lazy" alt="White and Black side by side on a wooden stand with another computer underneath"></a>
+      <figcaption><b>2 December 2026</b> The successors to AI BOX. I called them White and Black.</figcaption>
+    </figure>
+    <figure>
+      <a href="/gpu-pair.webp"><img src="/gpu-pair.webp" width="1000" height="1200" loading="lazy" alt="Two ribbed NVIDIA heatsinks mounted one above the other behind a glass side panel"></a>
+      <figcaption><b>22 December 2026</b> A closer look at a pair of NVIDIA accelerators.</figcaption>
+    </figure>
+  </div>
 </section>
 <section id="ferrari">
   <h2>Ferrari’s memory</h2>
@@ -108,6 +137,26 @@
     <p>I wrote a program to take up GPU memory so nobody else could use it. <em>Specifically, the broken parts.</em></p>
     <p>On one card, a single bad spot was enough to make me set aside an entire two-megabyte block. That cost me a fifth of the card. I wanted to know how much good memory I was throwing away.</p>
     <p>The trick was to hold on to the good blocks and give the suspect ones back to the driver. Then I asked for memory again, in smaller pieces, and tested those. Once I’d narrowed the faults down to 64 KiB pages, I reversed the process. I kept the bad memory occupied and gave the good memory back.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 404 166" role="img" aria-labelledby="guard-title guard-desc">
+        <title id="guard-title">Narrowing down one memory fault</title>
+        <desc id="guard-desc">In this example one fault initially puts a whole 2 MiB block in question. Retesting with 256 KiB allocations, then 64 KiB allocations, leaves only one of 32 pages in quarantine.</desc>
+        <defs>
+          <pattern id="quarters" width="40" height="30" patternUnits="userSpaceOnUse"><path d="M0 0V30" stroke="var(--paper)" stroke-width="3"/></pattern>
+          <pattern id="pages" width="10" height="30" patternUnits="userSpaceOnUse"><path d="M0 0V30" stroke="var(--paper)" stroke-width="3"/></pattern>
+        </defs>
+        <g transform="translate(80 0)">
+          <path fill="var(--rule)" d="M0 66h320v26H0zM0 120h320v26H0z"/>
+          <path fill="currentColor" d="M0 12h320v26H0zM200 66h40v26h-40zM220 120h10v26h-10z"/>
+          <path d="M0 66h320v26H0z" fill="url(#quarters)"/>
+          <path d="M0 120h320v26H0z" fill="url(#pages)"/>
+          <path d="M225 38V66M225 92V120" stroke="currentColor" stroke-dasharray="3 3"/>
+          <path d="M225 17v16M225 71v16M225 125v16" stroke="var(--paper)" stroke-width="2"/>
+        </g>
+        <text y="30">2 MiB</text><text y="84">256 KiB</text><text y="138">64 KiB</text>
+      </svg>
+      <figcaption><b>One fault, three passes.</b> In this example the rust-coloured area shrinks from an entire block to one of 32 pages.</figcaption>
+    </figure>
     <p>In a later version, I built a separate pool so a program could also use the good pages inside a faulty block. On the first Ferrari card, that gave me another 7.41 GiB. Together with a regular CUDA allocation, I could write to, compute on and read back <em>38.44 of the card’s 40 GiB</em> in one test.</p>
     <figure class="memory" hidden>
       <figcaption>Three A100s · Memory errors by scan position</figcaption>
