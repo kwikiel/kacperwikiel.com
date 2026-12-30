@@ -40,6 +40,17 @@
   aside{border-top:1px solid #ccc8bd;padding:clamp(34px,6vw,72px) 0;color:var(--accent);font:italic 400 clamp(32px,4vw,48px)/1.12 var(--serif);text-wrap:balance}
   section p{max-width:62ch}
   h2{margin-top:5px}
+  .memory{display:block;margin:28px 0 0;padding:16px 0;border-block:1px solid var(--rule);font:13px/1.6 var(--mono);color:var(--soft)}
+  .memory[hidden]{display:none}
+  .memory figcaption{margin:0 0 12px}
+  .memory button{display:grid;grid-template-columns:10ch 1fr;align-items:center;gap:12px;width:100%;padding:7px 0;background:none;color:inherit;font:inherit;border:0;text-align:left;cursor:pointer}
+  .memory button[aria-pressed=true],.memory button:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+  .memory .map{display:flex;gap:1px;height:24px}
+  .map i{flex:1;background:var(--rule)}
+  .map i::before{content:"";display:block;height:100%;background:var(--accent);opacity:var(--density)}
+  .memory output{display:block;margin-top:12px;color:var(--ink)}
+  .memory small{display:block;font:inherit;margin-top:8px}
+  .memory+p{margin-top:16px}
   @media(max-width:740px){
     section,article{display:block;padding:32px 0}
     figure{display:flex;align-items:center;gap:16px;margin-top:24px}
@@ -87,7 +98,63 @@
   <h2>Why I called it Fabryka</h2>
   <div>
     <p><i>Fabryka</i> means factory in Polish. I spend an unreasonable amount of time looking at second-hand machinery.</p>
-    <p>My favourite listings are the ones where the seller has a very expensive piece of equipment and a rather vague description of what’s wrong with it. Take an NVIDIA A100 with faulty memory. Is the fault confined to one part of the chip? Can I still use the rest? How much would I trust a result that came out of it?</p>
+    <p>My favourite listings are the ones where the seller has a very expensive piece of equipment and a rather vague description of what’s wrong with it.</p>
+    <p>I bought three NVIDIA A100s with faulty memory for about a tenth of the price of working ones. Two of them live in a computer I call Ferrari. You’d understand the name if you heard it start up.</p>
+  </div>
+</section>
+<section id="ferrari">
+  <h2>Ferrari’s memory</h2>
+  <div>
+    <p>I wrote a program to take up GPU memory so nobody else could use it. <em>Specifically, the broken parts.</em></p>
+    <p>On one card, a single bad spot was enough to make me set aside an entire two-megabyte block. That cost me a fifth of the card. I wanted to know how much good memory I was throwing away.</p>
+    <p>The trick was to hold on to the good blocks and give the suspect ones back to the driver. Then I asked for memory again, in smaller pieces, and tested those. Once I’d narrowed the faults down to 64 KiB pages, I reversed the process. I kept the bad memory occupied and gave the good memory back.</p>
+    <p>In a later version, I built a separate pool so a program could also use the good pages inside a faulty block. On the first Ferrari card, that gave me another 7.41 GiB. Together with a regular CUDA allocation, I could write to, compute on and read back <em>38.44 of the card’s 40 GiB</em> in one test.</p>
+    <figure class="memory" hidden>
+      <figcaption>Three A100s · Memory errors by scan position</figcaption>
+      <div id="maps"></div>
+      <output id="reading" aria-live="polite"></output>
+      <small>Select a card. Each cell covers 1 GiB in scan order, except the last (288 MiB). Darker cells had more failing 4 KiB sectors. These are allocation positions, not physical addresses.</small>
+    </figure>
+    <script>
+      // First-pass sector maps, 23 Dec 2026. Non-zero runs start at zero-based GiB offsets.
+      const cards = [
+        {name:'Ferrari 1', runs:[[13,128,408,588,820,652,410,254],[33,128,408,592,820,652,410,118]], ordinary:31774, extra:7588.75},
+        {name:'Ferrari 2', runs:[[13,128,408,592,813,653,410,254],[33,128,408,592,819,653,410,118]], ordinary:31776, extra:7586.875},
+        {name:'aisrv', runs:[[0,819,680,408,280],[17,166,410,557,819,680,408,280],[37,166,410,112]], ordinary:32018, extra:7356.8125}
+      ];
+      const maps = document.getElementById('maps');
+      for (const card of cards) {
+        const counts = Array(40).fill(0);
+        for (const [offset, ...run] of card.runs) counts.splice(offset, run.length, ...run);
+        const button = document.createElement('button');
+        button.textContent = card.name;
+        const map = document.createElement('span');
+        map.className = 'map';
+        map.setAttribute('aria-hidden', 'true');
+        for (const count of counts) {
+          const cell = document.createElement('i');
+          cell.style.setProperty('--density', count / 820);
+          cell.title = `${count} failing sectors`;
+          map.append(cell);
+        }
+        button.append(map);
+        maps.append(button);
+        button.onclick = () => {
+          for (const row of maps.children) row.setAttribute('aria-pressed', row === button);
+          const total = card.ordinary + card.extra;
+          document.getElementById('reading').textContent =
+            `${card.name}: ${counts.reduce((a,b) => a+b)} failing sectors. Verified ${(total/1024).toFixed(2)} GiB (${(100*total/40960).toFixed(2)}%), including ${(card.extra/1024).toFixed(2)} GiB from the extra pool.`;
+        };
+      }
+      maps.firstElementChild.click();
+      maps.parentElement.hidden = false;
+    </script>
+    <p>On each card I verified just over 96% of the nominal capacity in three rounds of checks against results computed on the CPU. Error correction was off. The extra pool needs software that knows how to use it. Those tests tell me what worked that day, not how long the cards will last.</p>
+  </div>
+</section>
+<section>
+  <h2>What a bargain costs</h2>
+  <div>
     <p>There’s a point at which the engineer in me has to put down the screwdriver. Even a perfectly good machine can be a terrible investment.</p>
     <p>Suppose I buy a server that pays for itself in two years if it runs paid jobs around the clock. If I can only keep it busy for twelve hours a day, I’m already looking at four years, even before I account for the rent I pay while it sits idle. Now imagine a competitor cuts prices in half.</p>
     <p>That’s the uncomfortable part of my bet on second-hand hardware. If the AI boom leaves warehouses full of cheap processors, I’d love to be a buyer. But the same glut could make the computing time I want to sell almost worthless.</p>
